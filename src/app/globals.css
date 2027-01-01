@@ -1017,3 +1017,44 @@ button:disabled,
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Book media picker: clear, tappable controls on desktop and mobile. */
+.admin-upload-zone {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.admin-upload-zone > div {
+  overflow-wrap: anywhere;
+}
+.admin-upload-pick {
+  flex: 0 0 auto;
+  min-width: 104px;
+}
+.admin-upload-draft-prompt {
+  gap: 8px;
+  padding: 26px 22px;
+}
+.admin-upload-draft-prompt h3 {
+  margin: 2px 0 0;
+  color: var(--midnight);
+  font-size: 14px;
+}
+.admin-upload-draft-prompt p {
+  margin: 0;
+}
+.admin-upload-draft-prompt .button {
+  margin-top: 8px;
+}
+@media (max-width: 520px) {
+  .admin-upload-zone {
+    gap: 10px;
+    padding: 12px;
+  }
+  .admin-upload-zone > div {
+    flex: 1 1 calc(100% - 54px);
+  }
+  .admin-upload-pick {
+    margin-left: 46px;
+  }
+}
