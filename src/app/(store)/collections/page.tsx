@@ -1,6 +1,7 @@
 import { listPublishedCollections } from "@/lib/services/catalogue";
 import { CollectionCard } from "@/components/store/collection-card";
 import { EmptyState } from "@/components/shared/empty-state";
+import { getPageContent } from "@/lib/services/site-content";
 
 export default async function CollectionsPage() { const page = await getPageContent("collections");
   const collections = await listPublishedCollections();
