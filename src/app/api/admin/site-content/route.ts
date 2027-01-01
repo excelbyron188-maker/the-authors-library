@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
+import { Prisma } from "@/generated/prisma/client";
 import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { requireAdminApi } from "@/lib/auth/session";
@@ -12,7 +14,7 @@ export async function GET() {
   try {
     await requireAdminApi();
     const row = await prisma.siteSettings.findUnique({ where: { id: "default" } });
-    const settings = row?.settings && typeof row.settings === "object" ? row.settings as Record<string, unknown> : {};
+    const settings = row?.settings && typeof row.settings === "object" ? row.settings as Prisma.InputJsonObject : {};
     return NextResponse.json({ data: { pages: settings.pages ?? {} } });
   } catch (error) { return apiError(error); }
 }
@@ -30,6 +32,7 @@ export async function PUT(request: Request) {
       update: { settings: { ...settings, pages: body.pages } },
     });
     await prisma.auditLog.create({ data: { actorId: admin.id, action: "SITE_CONTENT_UPDATED", entityType: "SITE_CONTENT", metadata: { pages: Object.keys(body.pages) } } });
+    for (const path of ["/", "/search", "/collections", "/bundles", "/quotes", "/announcements", "/help", "/privacy", "/terms"]) revalidatePath(path);
     return NextResponse.json({ data: { saved: true } });
   } catch (error) { return apiError(error); }
 }
