@@ -102,7 +102,6 @@ export function AdminUpload({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           uploadIntentId: signing.data.uploadIntentId,
-          format: uploaded.format,
         }),
       });
       const result = await complete.json();

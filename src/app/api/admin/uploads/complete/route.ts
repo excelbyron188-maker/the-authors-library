@@ -7,7 +7,8 @@ import { assertSameOrigin } from "@/lib/security/origin";
 import { apiError, AppError } from "@/lib/security/errors";
 import { writeAudit } from "@/lib/services/audit";
 
-const schema = z.object({ uploadIntentId: z.string().min(1), format: z.string().min(2).max(12) });
+// The file's real format is verified from Cloudinary below; do not require a client-supplied format.
+const schema = z.object({ uploadIntentId: z.string().min(1) });
 
 export async function POST(request: Request) {
   try {
