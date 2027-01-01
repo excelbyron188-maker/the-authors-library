@@ -17,6 +17,7 @@ export default async function StoreLayout({ children }: Readonly<{ children: Rea
           <div className="footer-links"><Link href="/search">Explore books</Link><Link href="/quotes">Quotes</Link><Link href="/help">Help</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
           <div>© {new Date().getFullYear()} {process.env.NEXT_PUBLIC_AUTHOR_NAME ?? "The Author"}</div>
         </div>
+        <div className="footer-admin-link"><Link href="/admin-login" aria-label="Administrator sign in">Admin</Link></div>
       </footer>
     </div>
   );
