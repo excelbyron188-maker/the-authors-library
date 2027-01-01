@@ -25,7 +25,7 @@ export async function PUT(request: Request) {
     const admin = await requireAdminApi();
     const body = schema.parse(await request.json());
     const current = await prisma.siteSettings.findUnique({ where: { id: "default" } });
-    const settings = current?.settings && typeof current.settings === "object" ? current.settings as Record<string, unknown> : {};
+    const settings = current?.settings && typeof current.settings === "object" ? current.settings as Prisma.InputJsonObject : {};
     await prisma.siteSettings.upsert({
       where: { id: "default" },
       create: { id: "default", settings: { ...settings, pages: body.pages } },
