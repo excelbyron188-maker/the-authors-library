@@ -4,11 +4,13 @@ import { listPublishedBooks, listFeaturedCollections, getPublicCategories, getFe
 import { BookCard } from "@/components/store/book-card";
 import { CollectionCard } from "@/components/store/collection-card";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { EmptyState } from "@/components/shared/empty-state";\nimport { getPageContent } from "@/lib/services/site-content";
+import { EmptyState } from "@/components/shared/empty-state";
+import { getPageContent } from "@/lib/services/site-content";
 
 export const revalidate = 60;
 
-export default async function HomePage() {\n  const page = await getPageContent("home");
+export default async function HomePage() {
+  const page = await getPageContent("home");
   const [catalogue, collections, categories, quote] = await Promise.all([
     listPublishedBooks({ pageSize: 8, sort: "newest" }),
     listFeaturedCollections(),
@@ -22,7 +24,7 @@ export default async function HomePage() {\n  const page = await getPageContent(
         <div className="container hero-grid">
           <div>
             <span className="eyebrow">{page.eyebrow || "A thoughtful place to begin"}</span>
-            <h1 className="hero-title">{page.title ? page.title.split("\\n").map((line, index) => <span key={index}>{index > 0 && <br />}<em>{line}</em></span>) : <>Read deeper.<br /><em>Live wider.</em></>}</h1>
+            <h1 className="hero-title">{page.title ? page.title.split("\n").map((line, index) => <span key={index}>{index > 0 && <br />}<em>{line}</em></span>) : <>Read deeper.<br /><em>Live wider.</em></>}</h1>
             <p className="hero-copy">{page.subtitle || "Discover stories, wisdom and ideas chosen to stay with you long after the final page. A personal library for curious minds and thoughtful living."}</p>
             <div className="hero-actions">
               <Link href="/search" className="button button-primary">{page.primaryButton || "Explore the library"} <ArrowRight size={16} /></Link>
