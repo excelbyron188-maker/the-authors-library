@@ -6,7 +6,7 @@ const currency = z.string().trim().length(3).transform((value) => value.toUpperC
 export const registerSchema = z.object({
   firstName: z.string().trim().min(1).max(80),
   lastName: z.string().trim().min(1).max(80),
-  username: z.string().trim().min(3).max(40).regex(/^[a-zA-Z0-9_]+$/),
+  username: z.string().trim().min(3).max(40).regex(/^[a-zA-Z0-9_]+$/, "Username can contain only letters, numbers and underscores."),
   email: z.email().transform((value) => value.toLowerCase()),
   password: z.string().min(12).max(72),
   acceptedTerms: z.literal(true),
