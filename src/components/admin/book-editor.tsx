@@ -108,7 +108,7 @@ export function BookEditor({
         price: Number(v.price),
         categoryIds: v.categoryIds,
         genreIds: v.genreIds,
-        status: publish ? "PUBLISHED" : v.status,
+        status: publish ? "PUBLISHED" : initial ? v.status : "DRAFT",
       };
       const url = initial ? `/api/admin/books/${initial.id}` : "/api/admin/books";
       const response = await fetch(url, {
@@ -401,15 +401,22 @@ export function BookEditor({
                 </select>
               </div>
             </div>
-            <div className="form-field">
-              <label htmlFor="book-status">Publication status</label>
-              <select id="book-status" className="select" value={v.status} onChange={(event) => update("status", event.target.value)}>
-                <option value="DRAFT">Draft · not visible to readers</option>
-                <option value="PUBLISHED">Published · visible in the bookstore</option>
-                <option value="ARCHIVED">Archived · removed from discovery</option>
-              </select>
-              <span className="form-hint">Changing status takes effect when you save. Paid orders and reader entitlements remain in the database.</span>
-            </div>
+            {initial ? (
+              <div className="form-field">
+                <label htmlFor="book-status">Publication status</label>
+                <select id="book-status" className="select" value={v.status} onChange={(event) => update("status", event.target.value)}>
+                  <option value="DRAFT">Draft · not visible to readers</option>
+                  <option value="PUBLISHED">Published · visible in the bookstore</option>
+                  <option value="ARCHIVED">Archived · removed from discovery</option>
+                </select>
+                <span className="form-hint">Changing status takes effect when you save. Paid orders and reader entitlements remain in the database.</span>
+              </div>
+            ) : (
+              <div className="admin-note">
+                <Info size={16} />
+                New books are saved as drafts first. Upload the cover and at least one full PDF or EPUB, then publish from the saved book.
+              </div>
+            )}
             <div className="publish-readiness">
               <div>
                 <strong>Cover artwork</strong>
@@ -448,7 +455,7 @@ export function BookEditor({
             ) : (
               <>
                 <button type="button" className="button button-secondary" disabled={busy} onClick={() => void save()}>
-                  {v.status === "PUBLISHED" ? "Save changes" : v.status === "ARCHIVED" ? "Save archive status" : "Save draft"}
+                  {!initial ? "Save draft" : v.status === "PUBLISHED" ? "Save changes" : v.status === "ARCHIVED" ? "Save archive status" : "Save draft"}
                 </button>
                 <button type="button" className="button button-primary" disabled={busy || !initial} onClick={() => void save(undefined, true)}>
                   {busy ? "Saving…" : "Publish book"} <Sparkles size={15} />
