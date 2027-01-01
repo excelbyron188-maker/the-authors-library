@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db/prisma";
 import { formatMoney } from "@/lib/utils";
 import { EmptyState } from "@/components/shared/empty-state";
 import { BookOpen } from "lucide-react";
+import { getPageContent } from "@/lib/services/site-content";
 
 export default async function BundlesPage() { const page = await getPageContent("bundles");
   const bundles = await prisma.bundle.findMany({
