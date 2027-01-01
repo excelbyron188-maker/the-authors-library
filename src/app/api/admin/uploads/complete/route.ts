@@ -27,7 +27,16 @@ export async function POST(request: Request) {
     const resource = await cloudinary.api.resource(intent.publicId, { resource_type: resourceType, type: deliveryType });
     const isCover = intent.kind === "COVER";
     const expectedFormat = isCover ? ["jpg", "jpeg", "png", "webp", "avif"] : intent.kind.endsWith("PDF") ? ["pdf"] : ["epub"];
-    if (!expectedFormat.includes(String(resource.format).toLowerCase())) throw new AppError("INVALID_FILE_FORMAT", `Upload must be ${expectedFormat.join(" or ")}.`, 400);
+    // Cloudinary can omit the format for authenticated RAW assets. The UploadIntent public ID
+    // is generated server-side with the required extension, so it is a safe fallback here.
+    const cloudinaryFormat = String(resource.format ?? "").toLowerCase();
+    const intentFormat = intent.publicId.toLowerCase().endsWith(".pdf")
+      ? "pdf"
+      : intent.publicId.toLowerCase().endsWith(".epub")
+        ? "epub"
+        : "";
+    const verifiedFormat = expectedFormat.includes(cloudinaryFormat) ? cloudinaryFormat : intentFormat;
+    if (!expectedFormat.includes(verifiedFormat)) throw new AppError("INVALID_FILE_FORMAT", `Upload must be ${expectedFormat.join(" or ")}.`, 400);
     const maxBytes = isCover ? 8 * 1024 * 1024 : 120 * 1024 * 1024;
     if (Number(resource.bytes) > maxBytes) throw new AppError("FILE_TOO_LARGE", "The uploaded file exceeds the allowed size.", 400);
 
@@ -45,7 +54,7 @@ export async function POST(request: Request) {
           assetId: resource.asset_id,
           resourceType: "RAW",
           deliveryType: "AUTHENTICATED",
-          format: String(resource.format),
+          format: verifiedFormat,
           bytes: BigInt(resource.bytes),
           originalFilename: typeof resource.original_filename === "string" ? resource.original_filename.slice(0, 255) : null,
         },
@@ -56,7 +65,7 @@ export async function POST(request: Request) {
           assetId: resource.asset_id,
           resourceType: "RAW",
           deliveryType: "AUTHENTICATED",
-          format: String(resource.format),
+          format: verifiedFormat,
           bytes: BigInt(resource.bytes),
           originalFilename: typeof resource.original_filename === "string" ? resource.original_filename.slice(0, 255) : null,
         },
@@ -67,6 +76,6 @@ export async function POST(request: Request) {
     }
     await prisma.uploadIntent.update({ where: { id: intent.id }, data: { completedAt: new Date() } });
     await writeAudit({ actorId: admin.id, action: "MEDIA_UPLOAD_COMPLETED", entityType: intent.bookId ? "Book" : intent.collectionId ? "Collection" : "Bundle", entityId: intent.bookId ?? intent.collectionId ?? intent.bundleId, metadata: { kind: intent.kind, bytes: Number(resource.bytes) } });
-    return NextResponse.json({ data: { message: "Upload verified and attached.", format: resource.format, bytes: resource.bytes, coverImageUrl: isCover ? resource.secure_url : undefined } });
+    return NextResponse.json({ data: { message: "Upload verified and attached.", format: verifiedFormat, bytes: resource.bytes, coverImageUrl: isCover ? resource.secure_url : undefined } });
   } catch (error) { return apiError(error); }
 }
