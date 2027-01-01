@@ -38,7 +38,10 @@ export async function POST(request: Request) {
     const resourceType = isCover ? "image" : "raw";
     const deliveryType = isCover ? "upload" : "authenticated";
     const ownerPath = body.bookId ? `books/${body.bookId}` : body.collectionId ? `collections/${body.collectionId}` : `bundles/${body.bundleId}`;
-    const publicId = `author-platform/${ownerPath}/${body.kind.toLowerCase()}-${timestamp}-${randomUUID()}`;
+    // Cloudinary raw assets must include their file extension in the public ID.
+    // Keep this exact ID in UploadIntent so the verification lookup addresses the same asset.
+    const rawExtension = body.kind.endsWith("PDF") ? ".pdf" : body.kind.endsWith("EPUB") ? ".epub" : "";
+    const publicId = `author-platform/${ownerPath}/${body.kind.toLowerCase()}-${timestamp}-${randomUUID()}${rawExtension}`;
     const params = { timestamp, public_id: publicId, type: deliveryType };
     const signature = getCloudinary().utils.api_sign_request(params, apiSecret);
     const uploadIntent = await prisma.uploadIntent.create({
