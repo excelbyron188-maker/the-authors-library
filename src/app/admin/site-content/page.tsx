@@ -1,0 +1,2 @@
+import { SiteContentEditor } from "@/components/admin/site-content-editor";
+export default function AdminSiteContentPage(){return <><div className="admin-page-head"><div><div className="admin-eyebrow">PUBLISHING STUDIO</div><h1 className="admin-page-title">Website content.</h1><p className="admin-page-copy">Manage the words and visual references shown across your public storefront pages.</p></div></div><SiteContentEditor/></>;}
