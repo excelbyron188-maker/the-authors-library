@@ -2,6 +2,7 @@ import { prisma } from "@/lib/db/prisma";
 import { Quote as QuoteIcon } from "lucide-react";
 import { QuoteShareButton } from "@/components/shared/quote-share-button";
 import { EmptyState } from "@/components/shared/empty-state";
+import { getPageContent } from "@/lib/services/site-content";
 
 export default async function QuotesPage() { const page = await getPageContent("quotes");
   const quotes = await prisma.quote.findMany({ where: { status: "PUBLISHED" }, orderBy: [{ isFeatured: "desc" }, { publishedAt: "desc" }], take: 60, select: { id: true, text: true, attribution: true } });
