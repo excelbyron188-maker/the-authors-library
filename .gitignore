@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+src/generated/prisma/
+*.log
+.DS_Store
+.vercel/
+playwright-report/
+test-results/

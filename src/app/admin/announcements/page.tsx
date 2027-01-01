@@ -1,0 +1,3 @@
+import { prisma } from "@/lib/db/prisma";
+import { AnnouncementManager } from "@/components/admin/announcement-manager";
+export default async function AdminAnnouncementsPage() { const items = await prisma.announcement.findMany({ orderBy: { updatedAt: "desc" }, take: 150, include: { _count: { select: { notifications: true } } } }); return <><div className="admin-page-head"><div><div className="admin-eyebrow">READER RELATIONSHIPS</div><h1 className="admin-page-title">Announcements.</h1><p className="admin-page-copy">Keep your readers close with thoughtful updates from the author.</p></div></div><AnnouncementManager items={items.map((item)=>({...item,publishedAt:item.publishedAt?.toISOString()??null}))}/></>; }

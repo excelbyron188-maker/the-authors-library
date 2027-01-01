@@ -1,0 +1,3 @@
+import { prisma } from "@/lib/db/prisma";
+import { QuoteManager } from "@/components/admin/quote-manager";
+export default async function AdminQuotesPage(){const items=await prisma.quote.findMany({orderBy:{updatedAt:"desc"},take:200,select:{id:true,text:true,attribution:true,status:true,isFeatured:true}});return <><div className="admin-page-head"><div><div className="admin-eyebrow">EDITORIAL</div><h1 className="admin-page-title">Quotes & reflections.</h1><p className="admin-page-copy">Publish original thoughts and shareable ideas with your readers.</p></div></div><QuoteManager items={items}/></>;}

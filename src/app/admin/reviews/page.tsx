@@ -1,0 +1,3 @@
+import { prisma } from "@/lib/db/prisma";
+import { ReviewManager } from "@/components/admin/review-manager";
+export default async function AdminReviewsPage(){const items=await prisma.review.findMany({orderBy:{createdAt:"desc"},take:200,include:{user:{select:{firstName:true,lastName:true,email:true}},book:{select:{id:true,title:true,slug:true}}}});return <><div className="admin-page-head"><div><div className="admin-eyebrow">COMMUNITY</div><h1 className="admin-page-title">Reader reviews.</h1><p className="admin-page-copy">Moderate reader feedback before it appears on public book pages.</p></div></div><ReviewManager items={items.map((item)=>({...item,createdAt:item.createdAt.toISOString()}))}/></>;}

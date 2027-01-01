@@ -1,0 +1,5 @@
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { prisma } from "@/lib/db/prisma";
+import { CollectionEditor } from "@/components/admin/collection-editor";
+export default async function NewCollectionPage(){const [books,categories,genres]=await Promise.all([prisma.book.findMany({where:{status:"PUBLISHED"},orderBy:{title:"asc"},select:{id:true,title:true,slug:true,authorName:true,coverImageUrl:true}}),prisma.category.findMany({where:{isActive:true},orderBy:{sortOrder:"asc"},select:{id:true,name:true}}),prisma.genre.findMany({where:{isActive:true},orderBy:{name:"asc"},select:{id:true,name:true}})]);return <><div className="admin-page-head"><div><Link href="/admin/collections" className="admin-back-link"><ArrowLeft size={14}/> All collections</Link><h1 className="admin-page-title">Create a collection.</h1><p className="admin-page-copy">Build a curated bookshelf for your readers.</p></div></div><CollectionEditor books={books} taxonomy={{categories,genres}}/></>;}
