@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, BookOpen, Check, Eye, Star } from "lucide-react";
+import { ArrowLeft, BookOpen, Check, Download, Eye, Star } from "lucide-react";
 import { getPublishedBook } from "@/lib/services/catalogue";
 import { getSessionUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
@@ -17,6 +17,13 @@ export default async function BookDetailsPage({ params }: { params: Promise<{ sl
     user.role === "ADMIN" ? Promise.resolve(true) : prisma.bookEntitlement.findFirst({ where: { userId: user.id, bookId: book.id, revokedAt: null }, select: { id: true } }).then(Boolean),
     prisma.wishlistItem.findFirst({ where: { userId: user.id, bookId: book.id }, select: { id: true } }).then(Boolean),
   ]) : [false, false];
+  const downloadableFiles = owned ? await prisma.bookFile.findMany({
+    where: { bookId: book.id, kind: { in: ["FULL_PDF", "FULL_EPUB"] } },
+    select: { kind: true },
+  }) : [];
+  const downloadFormat = downloadableFiles.some((file) => file.kind === "FULL_PDF")
+    ? "pdf"
+    : downloadableFiles.some((file) => file.kind === "FULL_EPUB") ? "epub" : null;
   return (
     <div className="container">
       <div className="breadcrumbs" style={{ paddingTop: 28 }}><Link href="/search"><ArrowLeft size={13} /> Back to the library</Link><span>·</span>{book.categories[0]?.name ?? "Book"}</div>
@@ -39,6 +46,7 @@ export default async function BookDetailsPage({ params }: { params: Promise<{ sl
           <div className="hero-actions" style={{ marginTop: 25 }}>
             {owned ? <Link href={`/read/${book.id}`} className="button button-primary"><BookOpen size={16} /> Read your book</Link> : user ? <BuyBookButton bookId={book.id} /> : <Link href="/login" className="button button-primary">Sign in to purchase</Link>}
             {book.allowPreview && book.previewFormat && <Link href={`/preview/${book.id}`} className="button button-secondary"><Eye size={15} /> Read a preview</Link>}
+            {owned && downloadFormat && <a href={`/api/reader/books/${book.id}/file?format=${downloadFormat}`} className="button button-secondary"><Download size={15} /> Download book</a>}
             {user && <WishlistButton bookId={book.id} initialSaved={saved} />}
           </div>
           {owned && <div className="alert alert-success" style={{ marginTop: 18, display: "flex", gap: 8, alignItems: "center" }}><Check size={15} /> This title is in your personal library.</div>}
