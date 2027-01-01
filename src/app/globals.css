@@ -178,6 +178,9 @@ img { max-width: 100%; }
 .footer-grid { display: flex; justify-content: space-between; align-items: start; gap: 30px; }
 .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
 .footer-links a:hover { color: var(--ocean); }
+.footer-admin-link { margin-top: 14px; text-align: center; font-size: 10px; }
+.footer-admin-link a { color: var(--muted); opacity: .58; transition: opacity .16s ease, color .16s ease; }
+.footer-admin-link a:hover, .footer-admin-link a:focus-visible { color: var(--ocean); opacity: 1; }
 
 /* Admin application */
 .admin-root { min-height: 100vh; background: #f5f7f8; display: flex; color: var(--ink); }
