@@ -913,3 +913,107 @@ img { max-width: 100%; }
 .site-content-card .form-field label { display:block; margin-bottom:7px; color:#46545e; font-size:10px; font-weight:720; }
 .site-content-card .form-hint { display:flex; align-items:center; gap:6px; margin-top:6px; }
 @media(max-width:760px){.site-content-editor{grid-template-columns:1fr}.site-content-tabs{position:static;display:flex;overflow-x:auto}.site-content-tabs button{white-space:nowrap}.site-content-card{padding:18px}}
+
+
+/* Final platform polish: dependable admin navigation and consistent interactions. */
+.admin-sidebar {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.admin-brand {
+  flex: 0 0 auto;
+}
+.admin-sidebar-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(183, 203, 211, .38) transparent;
+  touch-action: pan-y;
+  padding: 0 0 18px;
+}
+.admin-sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.admin-sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.admin-sidebar-scroll::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: rgba(183, 203, 211, .3);
+}
+.admin-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(183, 203, 211, .55);
+}
+.admin-sidebar-caption {
+  margin-top: 18px;
+}
+.admin-nav a {
+  min-height: 42px;
+}
+.admin-nav a svg {
+  flex: 0 0 auto;
+}
+.admin-nav a span {
+  min-width: 0;
+}
+.admin-side-bottom {
+  flex: 0 0 auto;
+  margin-top: 0;
+}
+.admin-side-identity span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.admin-store-link {
+  flex: 0 0 auto;
+}
+.admin-topbar {
+  min-height: 74px;
+}
+.admin-top-icon {
+  transition: color .16s ease, border-color .16s ease, background .16s ease;
+}
+.admin-top-icon:hover {
+  color: var(--ocean);
+  border-color: #c6d6df;
+  background: #f4f8fa;
+}
+.admin-card,
+.admin-panel,
+.admin-stat-card {
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+input, textarea, select {
+  accent-color: var(--ocean);
+}
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+@media (max-width: 720px) {
+  .admin-sidebar {
+    padding-top: max(18px, env(safe-area-inset-top));
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+  .admin-sidebar-scroll {
+    overscroll-behavior: contain;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
