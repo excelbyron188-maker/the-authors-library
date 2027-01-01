@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { BookOpen, ChartNoAxesCombined, ChevronLeft, ClipboardList, LayoutDashboard, LibraryBig, LogOut, Menu, MessageSquareText, Settings, ShoppingBag, Users, X, Layers3, Percent, Megaphone, Star } from "lucide-react";
+import { BookOpen, ChartNoAxesCombined, ChevronLeft, ClipboardList, LayoutDashboard, LibraryBig, LogOut, Menu, MessageSquareText, Settings, ShoppingBag, Users, X, Layers3, PanelsTopLeft, Percent, Megaphone, Star } from "lucide-react";
 import { Brand } from "@/components/shared/brand";
 import { toast } from "sonner";
 const nav = [
@@ -23,7 +23,7 @@ const nav = [
     { href: "/admin/discounts", label: "Discounts", icon: Percent },
     { href: "/admin/announcements", label: "Announcements", icon: Megaphone },
   ] },
-  { label: "System", items: [
+  { label: "Website", items: [\n    { href: "/admin/site-content", label: "Website content", icon: PanelsTopLeft },\n  ] },\n  { label: "System", items: [
     { href: "/admin/activity", label: "Activity log", icon: ClipboardList },
     { href: "/admin/settings", label: "Settings", icon: Settings },
   ] },
