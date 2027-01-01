@@ -23,7 +23,10 @@ const nav = [
     { href: "/admin/discounts", label: "Discounts", icon: Percent },
     { href: "/admin/announcements", label: "Announcements", icon: Megaphone },
   ] },
-  { label: "Website", items: [\n    { href: "/admin/site-content", label: "Website content", icon: PanelsTopLeft },\n  ] },\n  { label: "System", items: [
+  { label: "Website", items: [
+    { href: "/admin/site-content", label: "Website content", icon: PanelsTopLeft },
+  ] },
+  { label: "System", items: [
     { href: "/admin/activity", label: "Activity log", icon: ClipboardList },
     { href: "/admin/settings", label: "Settings", icon: Settings },
   ] },
