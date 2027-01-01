@@ -1,9 +1,11 @@
 import { listPublishedBooks, getPublicCategories } from "@/lib/services/catalogue";
 import { BookCard } from "@/components/store/book-card";
 import { EmptyState } from "@/components/shared/empty-state";
+import { getPageContent } from "@/lib/services/site-content";
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string; category?: string; sort?: string }> }) {
   const params = await searchParams;
+  const page = await getPageContent("books");
   const [result, categories] = await Promise.all([
     listPublishedBooks({ q: params.q, category: params.category, sort: params.sort, pageSize: 30 }),
     getPublicCategories(),
@@ -12,8 +14,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     <>
       <section className="page-hero"><div className="container">
         <div className="breadcrumbs">Discover <span>·</span> Explore books</div>
-        <h1 className="page-title">Find a good read.</h1>
-        <p className="page-copy">Search ideas, stories and perspectives. Let curiosity choose the next page.</p>
+        <h1 className="page-title">{page.title || "Find a good read."}</h1>
+        <p className="page-copy">{page.subtitle || "Search ideas, stories and perspectives. Let curiosity choose the next page."}</p>
         <form action="/search" method="get" className="filter-bar">
           <div className="search-control"><input name="q" defaultValue={params.q} placeholder="Search titles, topics or ideas..." className="input" aria-label="Search books" /></div>
           <select name="category" defaultValue={params.category ?? ""} className="select" style={{ width: "auto", minWidth: 150 }} aria-label="Filter by category">
